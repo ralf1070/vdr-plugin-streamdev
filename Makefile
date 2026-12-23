@@ -37,8 +37,8 @@ APIVERSION = $(call PKGCFG,apiversion)
 -include $(PLGCFG)
 
 ### export all vars for sub-makes, using absolute paths
-LIBDIR := $(shell cd $(LIBDIR) >/dev/null 2>&1 && pwd)
-LOCDIR := $(shell cd $(LOCDIR) >/dev/null 2>&1 && pwd)
+LIBDIR := $(shell realpath $(LIBDIR))
+LOCDIR := $(shell realpath $(LOCDIR))
 export
 unexport PLUGIN
 
