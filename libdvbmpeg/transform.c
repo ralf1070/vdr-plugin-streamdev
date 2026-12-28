@@ -673,27 +673,29 @@ int filter_pes (uint8_t *buf, int count, p2p *p, int (*func)(p2p *p))
 				if (p->which > 2){
 					if ((p->flag2 & PTS_DTS_FLAGS)
 					    == PTS_ONLY){
-						while (c < count && 
-						       p->which < 7){
-							p->pts[p->which-2] =
+						int which = p->which;
+						while (c < count &&
+						       which < 7){
+							p->pts[which-2] =
 								buf[c];
-							p->buf[p->found] = 
+							p->buf[p->found] =
 								buf[c];
 							c++;
 							p->found++;
-							p->which++;
+							which++;
 							p->hlength++;
 						}
+						p->which = which;
 						if ( c == count) return 1;
-					} else if ((p->flag2 & PTS_DTS_FLAGS) 
+					} else if ((p->flag2 & PTS_DTS_FLAGS)
 						   == PTS_DTS){
-						while (c < count && 
+						while (c < count &&
 						       p->which< 12){
 							if (p->which< 7)
 								p->pts[p->which
 								      -2] =
 									buf[c];
-							p->buf[p->found] = 
+							p->buf[p->found] =
 								buf[c];
 							c++;
 							p->found++;
@@ -704,7 +706,7 @@ int filter_pes (uint8_t *buf, int count, p2p *p, int (*func)(p2p *p))
 					}
 					p->which = 2000;
 				}
-							
+
 			}
 
 			while (c < count && p->found < p->plength+6){
@@ -1514,17 +1516,19 @@ void get_pes (uint8_t *buf, int count, p2p *p, void (*func)(p2p *p))
 				if (p->which > 2){
 					if ((p->flag2 & PTS_DTS_FLAGS)
 					    == PTS_ONLY){
-						while (c < count && 
-						       p->which < 7){
-							p->pts[p->which-2] =
+						int which = p->which;
+						while (c < count &&
+						       which < 7){
+							p->pts[which-2] =
 								buf[c];
-							p->buf[p->found] = 
+							p->buf[p->found] =
 								buf[c];
 							c++;
 							p->found++;
-							p->which++;
+							which++;
 							p->hlength++;
 						}
+						p->which = which;
 						if ( c == count) return;
 					} else if ((p->flag2 & PTS_DTS_FLAGS) 
 						   == PTS_DTS){
